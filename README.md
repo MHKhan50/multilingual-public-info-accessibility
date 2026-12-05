@@ -1,7 +1,7 @@
 # Multilingual Public Information Accessibility
 
 **Can a public-information notice be turned into plain language and draft translations without losing or changing a
-single fact (numbers, dates, links, organisation names), with anything uncertain flagged for a human?**
+single number, date or link, with anything uncertain flagged for a human?**
 
 Version `0.1.0` (prototype) · Python 3.9+ · offline
 
@@ -9,8 +9,8 @@ Version `0.1.0` (prototype) · Python 3.9+ · offline
 - Plain-language restructuring of English notices into one sentence per line. No content is added or removed.
 - Draft translation into **Urdu** and **Spanish** from a reviewed phrasebook. Any sentence the phrasebook does not
   cover is left untranslated and flagged for review, never guessed.
-- **Preservation checks:** every number, date, URL and named organisation in the source must appear in the draft;
-  anything missing is reported.
+- **Preservation checks:** every number, date and URL in the source must appear in the draft; anything missing is
+  reported. Checking organisation names is planned.
 - JSON export of source, draft and checks, a small web app (`app.py`, Streamlit) and 3 tests.
 
 This is a prototype, not a translation engine. Emergency instructions must always be reviewed by qualified people.
