@@ -1,5 +1,7 @@
 # Multilingual Public Information Accessibility
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133940.svg)](https://doi.org/10.5281/zenodo.25133940)
+
 **Can a public-information notice be turned into plain language and draft translations without losing or changing a
 single number, date or link, with anything uncertain flagged for a human?**
 
