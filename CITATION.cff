@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Multilingual public information accessibility"
+title: "Number-preservation checks for translated public information: a cross-script audit on OPUS-100"
+abstract: "Three versions of a check that the numbers in a translation match the source, tested on OPUS-100 English to Urdu, Arabic, Persian, Hindi, Bengali, French and German. Normalising native digits cuts Bengali false flags from 95% to 37%; a hand audit of 227 flags finds only 18% are real drops or changes, the rest misaligned pairs, numbers in words, misread formats or added numbers. Includes a plain-language and translation-drafting prototype."
 version: 0.1.0
-date-released: 2026-12-05
+date-released: 2026-12-12
 authors:
   - family-names: Hussain
     given-names: Muzammal
