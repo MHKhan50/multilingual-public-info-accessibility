@@ -91,8 +91,12 @@ def load_pairs(lang: str, split: str = "test"):
     raise RuntimeError(f"could not load opus-100 for {lang}: {last}")
 
 
-def analyse(pairs, lang: str, rng) -> dict:
+DUMP = 40
+
+
+def analyse(pairs, lang: str, rng, out: str | None = None) -> dict:
     with_num = [(s, t) for s, t in pairs if ASCII_NUM.search(s)]
+    flagged = []
     res = {"pairs": len(pairs), "pairs_with_numbers": len(with_num)}
     fl = {k: 0 for k in CHECKS}
     scripts = Counter()
@@ -104,6 +108,10 @@ def analyse(pairs, lang: str, rng) -> dict:
         scripts[script_of_digits(t)] += 1
         if not f["normalised"] and UNI_NUM.search(t):
             clean.append((s, t))
+        if f["normalised"]:
+            flagged.append({"lang": lang, "source": s, "target": t,
+                            "source_numbers": " ".join(sorted(normalised_numbers(s).elements())),
+                            "target_numbers": " ".join(sorted(normalised_numbers(t).elements()))})
     n = max(1, len(with_num))
     res["flag_rate"] = {k: fl[k] / n for k in CHECKS}
     res["target_digit_scripts"] = dict(scripts.most_common())
@@ -117,6 +125,13 @@ def analyse(pairs, lang: str, rng) -> dict:
         f = flags(s, c)
         for k in CHECKS:
             det[k] += f[k]
+    if out and flagged:
+        import pandas as pd
+        k = min(DUMP, len(flagged))
+        pick = rng.choice(len(flagged), size=k, replace=False)
+        pd.DataFrame([flagged[i] for i in sorted(pick)]).to_csv(os.path.join(out, f"flagged_sample_{lang}.csv"),
+                                                                index=False)
+    res["flagged_normalised"] = len(flagged)
     res["corrupted_pairs"] = m
     res["corruption_recall"] = {k: det[k] / m if m else float("nan") for k in CHECKS}
     print(f"{lang}: {len(with_num)} pairs with numbers; flag rate " +
@@ -134,14 +149,18 @@ def figure(res: dict, path: str):
     col = {"ascii": "#1f5fbf", "unicode": "#f2c12e", "normalised": "#d62728"}
     lab = {"ascii": "0-9 only", "unicode": "Any digits, as written", "normalised": "Any digits, normalised"}
     x = np.arange(len(langs)); w = 0.26
-    fig, ax = plt.subplots(1, 2, figsize=(12, 4.2))
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.2), gridspec_kw={"width_ratios": [2, 1]})
     for i, k in enumerate(CHECKS):
         ax[0].bar(x + (i - 1) * w, [res["languages"][g]["flag_rate"][k] for g in langs], w, color=col[k],
                   label=lab[k], edgecolor="white")
-        ax[1].bar(x + (i - 1) * w, [res["languages"][g]["corruption_recall"][k] for g in langs], w, color=col[k],
-                  label=lab[k], edgecolor="white")
-    ax[0].set_title("Human translations flagged (lower is better)")
-    ax[1].set_title("One changed digit caught (higher is better)")
+    native = []
+    for g in langs:
+        sc = res["languages"][g]["target_digit_scripts"]
+        tot = sum(sc.values()) or 1
+        native.append(sum(v for s, v in sc.items() if s not in ("ASCII", "none")) / tot)
+    ax[1].bar(x, native, 0.6, color="#7cc47c", edgecolor="white")
+    ax[0].set_title("Human translations flagged by each check")
+    ax[1].set_title("Translations writing digits in a native script")
     for a in ax:
         a.set_xticks(x); a.set_xticklabels(langs); a.set_ylim(0, 1)
         a.spines[["top", "right"]].set_visible(False); a.grid(axis="y", alpha=0.3)
@@ -154,7 +173,7 @@ def run(pairs_by_lang: dict, out: str) -> dict:
     rng = np.random.default_rng(SEED)
     res = {"source": "Helsinki-NLP/opus-100 test", "languages": {}}
     for lang, pairs in pairs_by_lang.items():
-        res["languages"][lang] = analyse(pairs, lang, rng)
+        res["languages"][lang] = analyse(pairs, lang, rng, out)
     with open(os.path.join(out, "summary.json"), "w") as fh:
         json.dump(res, fh, indent=1, ensure_ascii=False)
     return res

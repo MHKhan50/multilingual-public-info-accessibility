@@ -1,0 +1,145 @@
+{
+ "source": "Helsinki-NLP/opus-100 test",
+ "languages": {
+  "ur": {
+   "pairs": 2000,
+   "pairs_with_numbers": 47,
+   "flag_rate": {
+    "ascii": 0.723404255319149,
+    "unicode": 0.723404255319149,
+    "normalised": 0.6595744680851063
+   },
+   "target_digit_scripts": {
+    "none": 29,
+    "ASCII": 16,
+    "EXTENDED ARABIC-INDIC": 2
+   },
+   "corrupted_pairs": 16,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "ar": {
+   "pairs": 2000,
+   "pairs_with_numbers": 182,
+   "flag_rate": {
+    "ascii": 0.45604395604395603,
+    "unicode": 0.45604395604395603,
+    "normalised": 0.43956043956043955
+   },
+   "target_digit_scripts": {
+    "ASCII": 160,
+    "none": 21,
+    "ARABIC-INDIC+ASCII": 1
+   },
+   "corrupted_pairs": 102,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "fa": {
+   "pairs": 2000,
+   "pairs_with_numbers": 48,
+   "flag_rate": {
+    "ascii": 0.5416666666666666,
+    "unicode": 0.5416666666666666,
+    "normalised": 0.4583333333333333
+   },
+   "target_digit_scripts": {
+    "ASCII": 30,
+    "none": 14,
+    "EXTENDED ARABIC-INDIC": 2,
+    "ARABIC-INDIC": 1,
+    "ASCII+EXTENDED ARABIC-INDIC": 1
+   },
+   "corrupted_pairs": 26,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "hi": {
+   "pairs": 2000,
+   "pairs_with_numbers": 76,
+   "flag_rate": {
+    "ascii": 0.19736842105263158,
+    "unicode": 0.19736842105263158,
+    "normalised": 0.18421052631578946
+   },
+   "target_digit_scripts": {
+    "ASCII": 69,
+    "none": 7
+   },
+   "corrupted_pairs": 62,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "bn": {
+   "pairs": 2000,
+   "pairs_with_numbers": 178,
+   "flag_rate": {
+    "ascii": 0.949438202247191,
+    "unicode": 0.9550561797752809,
+    "normalised": 0.3651685393258427
+   },
+   "target_digit_scripts": {
+    "BENGALI": 135,
+    "none": 33,
+    "ASCII": 9,
+    "ASCII+BENGALI": 1
+   },
+   "corrupted_pairs": 113,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "fr": {
+   "pairs": 2000,
+   "pairs_with_numbers": 438,
+   "flag_rate": {
+    "ascii": 0.2990867579908676,
+    "unicode": 0.2990867579908676,
+    "normalised": 0.273972602739726
+   },
+   "target_digit_scripts": {
+    "ASCII": 408,
+    "none": 30
+   },
+   "corrupted_pairs": 318,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  },
+  "de": {
+   "pairs": 2000,
+   "pairs_with_numbers": 671,
+   "flag_rate": {
+    "ascii": 0.5529061102831595,
+    "unicode": 0.5529061102831595,
+    "normalised": 0.5380029806259314
+   },
+   "target_digit_scripts": {
+    "ASCII": 635,
+    "none": 36
+   },
+   "corrupted_pairs": 310,
+   "corruption_recall": {
+    "ascii": 1.0,
+    "unicode": 1.0,
+    "normalised": 1.0
+   }
+  }
+ }
+}
