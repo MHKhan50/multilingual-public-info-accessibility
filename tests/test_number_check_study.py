@@ -28,12 +28,14 @@ def test_corrupt_keeps_script():
 
 
 def test_run(tmp_path):
-    pairs = {"ur": [("Room 12 at 3 pm", "کمرہ ۱۲، ۳ بجے"), ("Hello", "سلام"), ("Gate 7", "گیٹ 7")],
-             "fr": [("Room 12 at 3 pm", "Salle 12 à 15 h"), ("Gate 7", "Porte 7")]}
+    pairs = {
+        "ur": [("Room 12 at 3 pm", "کمرہ ۱۲، ۳ بجے"), ("Hello", "سلام"), ("Gate 7", "گیٹ 7")],
+        "fr": [("Room 12 at 3 pm", "Salle 12 à 15 h"), ("Gate 7", "Porte 7")],
+    }
     res = nc.run(pairs, str(tmp_path))
     ur = res["languages"]["ur"]
     assert ur["pairs_with_numbers"] == 2
     assert ur["flag_rate"]["ascii"] == 0.5 and ur["flag_rate"]["normalised"] == 0.0
     assert ur["corruption_recall"]["normalised"] == 1.0
-    assert res["languages"]["fr"]["flag_rate"]["normalised"] == 0.5   # 3 pm -> 15 h is a real rewrite
+    assert res["languages"]["fr"]["flag_rate"]["normalised"] == 0.5  # 3 pm -> 15 h is a real rewrite
     nc.figure(res, str(tmp_path / "f.png"))

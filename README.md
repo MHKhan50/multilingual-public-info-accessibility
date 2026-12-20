@@ -1,5 +1,7 @@
 # Multilingual Public Information Accessibility
 
+[![CI](https://github.com/MHKhan50/multilingual-public-info-accessibility/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/multilingual-public-info-accessibility/actions/workflows/ci.yml)
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25133940.svg)](https://doi.org/10.5281/zenodo.25133940)
 
 **Can a public-information notice be turned into plain language and draft translations without losing or changing a
@@ -76,6 +78,18 @@ notebooks: `notebooks/number_check_cpu.ipynb`, `notebooks/number_check_audit_cpu
 
 ## Licence and citation
 MIT. See `CITATION.cff`.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # open the app at http://localhost:8501
+make docker    # build and run the container
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
 
 ## Authors
 

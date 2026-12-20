@@ -1,4 +1,5 @@
 """Offline phrasebook drafting and content-preservation checks."""
+
 import re
 
 PHRASEBOOK = {
@@ -16,17 +17,19 @@ PHRASEBOOK = {
     },
 }
 
+
 def simplify_english(text):
     # Conservative sentence splitting; no claims are added or removed intentionally.
-    sentences = re.split(r'(?<=[.!?])\s+', text.strip())
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
     return "\n".join(s.strip() for s in sentences if s.strip())
+
 
 def draft_phrasebook_translation(text, language):
     if language not in PHRASEBOOK:
         raise ValueError("Supported draft languages: ur, es.")
     entries = PHRASEBOOK[language]
     translated, unsupported = [], []
-    for sentence in re.split(r'(?<=[.!?])\s+', text.strip()):
+    for sentence in re.split(r"(?<=[.!?])\s+", text.strip()):
         if not sentence:
             continue
         if sentence in entries:
@@ -34,14 +37,14 @@ def draft_phrasebook_translation(text, language):
         else:
             translated.append("[HUMAN TRANSLATION REQUIRED] " + sentence)
             unsupported.append(sentence)
-    return {"draft": " ".join(translated), "unsupported_sentences": unsupported,
-            "review_required": bool(unsupported)}
+    return {"draft": " ".join(translated), "unsupported_sentences": unsupported, "review_required": bool(unsupported)}
+
 
 def preservation_check(source, draft):
     patterns = {
-        "numbers": r'\b\d+(?:[.,:/-]\d+)*%?\b',
-        "urls": r'https?://\S+',
-        "dates": r'\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b',
+        "numbers": r"\b\d+(?:[.,:/-]\d+)*%?\b",
+        "urls": r"https?://\S+",
+        "dates": r"\b\d{1,2}[/-]\d{1,2}[/-]\d{2,4}\b",
     }
     missing = {}
     for label, pattern in patterns.items():

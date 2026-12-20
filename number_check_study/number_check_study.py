@@ -16,6 +16,7 @@ On human translations a flag is either a false alarm or a real omission in the d
 of one number in each pair that passes the normalised check is changed (in the script it was written in), and we
 count how often each check flags the corrupted pair.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -76,11 +77,12 @@ def corrupt(tgt: str, rng) -> str | None:
     d = unicodedata.digit(ch)
     zero = ord(ch) - d
     new = chr(zero + (d + 1 + int(rng.integers(9))) % 10)
-    return tgt[:i] + new + tgt[i + 1:]
+    return tgt[:i] + new + tgt[i + 1 :]
 
 
 def load_pairs(lang: str, split: str = "test"):
     from datasets import load_dataset
+
     last = None
     for cfg in (f"en-{lang}", f"{lang}-en"):
         try:
@@ -109,9 +111,15 @@ def analyse(pairs, lang: str, rng, out: str | None = None) -> dict:
         if not f["normalised"] and UNI_NUM.search(t):
             clean.append((s, t))
         if f["normalised"]:
-            flagged.append({"lang": lang, "source": s, "target": t,
-                            "source_numbers": " ".join(sorted(normalised_numbers(s).elements())),
-                            "target_numbers": " ".join(sorted(normalised_numbers(t).elements()))})
+            flagged.append(
+                {
+                    "lang": lang,
+                    "source": s,
+                    "target": t,
+                    "source_numbers": " ".join(sorted(normalised_numbers(s).elements())),
+                    "target_numbers": " ".join(sorted(normalised_numbers(t).elements())),
+                }
+            )
     n = max(1, len(with_num))
     res["flag_rate"] = {k: fl[k] / n for k in CHECKS}
     res["target_digit_scripts"] = dict(scripts.most_common())
@@ -127,32 +135,46 @@ def analyse(pairs, lang: str, rng, out: str | None = None) -> dict:
             det[k] += f[k]
     if out and flagged:
         import pandas as pd
+
         k = min(DUMP, len(flagged))
         pick = rng.choice(len(flagged), size=k, replace=False)
-        pd.DataFrame([flagged[i] for i in sorted(pick)]).to_csv(os.path.join(out, f"flagged_sample_{lang}.csv"),
-                                                                index=False)
+        pd.DataFrame([flagged[i] for i in sorted(pick)]).to_csv(
+            os.path.join(out, f"flagged_sample_{lang}.csv"), index=False
+        )
     res["flagged_normalised"] = len(flagged)
     res["corrupted_pairs"] = m
     res["corruption_recall"] = {k: det[k] / m if m else float("nan") for k in CHECKS}
-    print(f"{lang}: {len(with_num)} pairs with numbers; flag rate " +
-          " ".join(f"{k} {v:.2f}" for k, v in res["flag_rate"].items()) +
-          f"; corrupted {m}, recall " + " ".join(f"{k} {v:.2f}" for k, v in res["corruption_recall"].items()),
-          flush=True)
+    print(
+        f"{lang}: {len(with_num)} pairs with numbers; flag rate "
+        + " ".join(f"{k} {v:.2f}" for k, v in res["flag_rate"].items())
+        + f"; corrupted {m}, recall "
+        + " ".join(f"{k} {v:.2f}" for k, v in res["corruption_recall"].items()),
+        flush=True,
+    )
     return res
 
 
 def figure(res: dict, path: str):
     import matplotlib
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+
     langs = list(res["languages"])
     col = {"ascii": "#1f5fbf", "unicode": "#f2c12e", "normalised": "#d62728"}
     lab = {"ascii": "0-9 only", "unicode": "Any digits, as written", "normalised": "Any digits, normalised"}
-    x = np.arange(len(langs)); w = 0.26
+    x = np.arange(len(langs))
+    w = 0.26
     fig, ax = plt.subplots(1, 2, figsize=(12, 4.2), gridspec_kw={"width_ratios": [2, 1]})
     for i, k in enumerate(CHECKS):
-        ax[0].bar(x + (i - 1) * w, [res["languages"][g]["flag_rate"][k] for g in langs], w, color=col[k],
-                  label=lab[k], edgecolor="white")
+        ax[0].bar(
+            x + (i - 1) * w,
+            [res["languages"][g]["flag_rate"][k] for g in langs],
+            w,
+            color=col[k],
+            label=lab[k],
+            edgecolor="white",
+        )
     native = []
     for g in langs:
         sc = res["languages"][g]["target_digit_scripts"]
@@ -162,10 +184,14 @@ def figure(res: dict, path: str):
     ax[0].set_title("Human translations flagged by each check")
     ax[1].set_title("Translations writing digits in a native script")
     for a in ax:
-        a.set_xticks(x); a.set_xticklabels(langs); a.set_ylim(0, 1)
-        a.spines[["top", "right"]].set_visible(False); a.grid(axis="y", alpha=0.3)
+        a.set_xticks(x)
+        a.set_xticklabels(langs)
+        a.set_ylim(0, 1)
+        a.spines[["top", "right"]].set_visible(False)
+        a.grid(axis="y", alpha=0.3)
     ax[0].legend(frameon=False, fontsize=8)
-    fig.tight_layout(); fig.savefig(path, dpi=160)
+    fig.tight_layout()
+    fig.savefig(path, dpi=160)
 
 
 def run(pairs_by_lang: dict, out: str) -> dict:
